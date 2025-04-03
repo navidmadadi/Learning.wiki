@@ -1,5 +1,3 @@
-Creating and Managing User Accounts in Linux
-
 # ایجاد و مدیریت حساب‌های کاربری در لینوکس
 
 در لینوکس، مدیریت حساب‌های کاربری برای حفظ امنیت و سازماندهی سیستم ضروری است. هر کاربر دارای یک حساب کاربری منحصر به فرد است که به او اجازه می‌دهد به سیستم وارد شود و به فایل‌ها و منابع دسترسی داشته باشد. در این راهنما، نحوه ایجاد و مدیریت حساب‌های کاربری در لینوکس را بررسی خواهیم کرد.
@@ -16,19 +14,21 @@ Creating and Managing User Accounts in Linux
 
 1. **باز کردن ترمینال:** ترمینال را باز کنید.
 2. **استفاده از دستور `useradd`:** دستور زیر را با جایگزینی `[username]` با نام کاربری مورد نظر اجرا کنید:
-
-   ```bash
-   sudo useradd [username]
-   ```
-
-   - `sudo`: برای اجرای دستور با دسترسی مدیر (root) استفاده می‌شود.
-   - `useradd`: دستور ایجاد حساب کاربری جدید.
-   - `[username]`: نام کاربری مورد نظر شما.
+    
+    ```bash
+    sudo useradd [username]
+    
+    ```
+    
+- `sudo`: برای اجرای دستور با دسترسی مدیر (root) استفاده می‌شود.
+- `useradd`: دستور ایجاد حساب کاربری جدید.
+- `[username]`: نام کاربری مورد نظر شما.
 
 ### مثال:
 
 ```bash
-sudo useradd john
+sudo useradd navid
+
 ```
 
 ### تعیین رمز عبور
@@ -37,6 +37,7 @@ sudo useradd john
 
 ```bash
 sudo passwd [username]
+
 ```
 
 سیستم از شما می‌خواهد رمز عبور جدید را وارد و تایید کنید.
@@ -44,26 +45,28 @@ sudo passwd [username]
 ### مثال:
 
 ```bash
-sudo passwd john
+sudo passwd navid
+
 ```
 
 **نکته:** رمز عبور قوی انتخاب کنید که شامل ترکیبی از حروف بزرگ و کوچک، اعداد و نمادها باشد.
 
 ### گزینه‌های پرکاربرد دستور `useradd`:
 
-- `-d [home_directory]`: تعیین دایرکتوری خانگی کاربر.
-- `-g [group_name]`: تعیین گروه اصلی کاربر.
-- `-G [group_names]`: تعیین گروه‌های فرعی کاربر (لیست گروه‌ها با کاما از هم جدا می‌شوند).
-- `-s [shell]`: تعیین پوسته (shell) پیش‌فرض کاربر.
-- `-c "[comment]"`: اضافه کردن یک توضیح (comment) برای کاربر.
+- `d [home_directory]`: تعیین دایرکتوری خانگی کاربر.
+- `g [group_name]`: تعیین گروه اصلی کاربر.
+- `G [group_names]`: تعیین گروه‌های فرعی کاربر (لیست گروه‌ها با کاما از هم جدا می‌شوند).
+- `s [shell]`: تعیین پوسته (shell) پیش‌فرض کاربر.
+- `c "[comment]"`: اضافه کردن یک توضیح (comment) برای کاربر.
 
 ### مثال با گزینه‌ها:
 
 ```bash
-sudo useradd -d /opt/john -g users -G audio,video -s /bin/bash -c "John Doe" john
+sudo useradd -d /opt/navid -g users -G audio,video -s /bin/bash -c "navid Doe" navid
+
 ```
 
-این دستور یک حساب کاربری با نام `john` ایجاد می‌کند، دایرکتوری خانگی او را `/opt/john` قرار می‌دهد و تنظیمات دیگر را انجام می‌دهد.
+این دستور یک حساب کاربری با نام `navid` ایجاد می‌کند، دایرکتوری خانگی او را `/opt/navid` قرار می‌دهد و تنظیمات دیگر را انجام می‌دهد.
 
 ## مدیریت حساب کاربری
 
@@ -73,61 +76,69 @@ sudo useradd -d /opt/john -g users -G audio,video -s /bin/bash -c "John Doe" joh
 
 1. **باز کردن ترمینال:** ترمینال را باز کنید.
 2. **استفاده از دستور `usermod`:** دستور زیر را با جایگزینی `[username]` با نام کاربری مورد نظر و `[option]` با گزینه مورد نظر اجرا کنید:
-
-   ```bash
-   sudo usermod [option] [username]
-   ```
+    
+    ```bash
+    sudo usermod [option] [username]
+    
+    ```
+    
 
 ### گزینه‌های پرکاربرد دستور `usermod`:
 
-- `-d [home_directory]`: تغییر دایرکتوری خانگی کاربر.
-- `-g [group_name]`: تغییر گروه اصلی کاربر.
-- `-G [group_names]`: تغییر گروه‌های فرعی کاربر.
-- `-s [shell]`: تغییر پوسته (shell) پیش‌فرض کاربر.
-- `-c "[comment]"`: تغییر توضیح (comment) برای کاربر.
-- `-l [new_username]`: تغییر نام کاربری.
-- `-L`: قفل کردن حساب کاربری.
-- `-U`: باز کردن قفل حساب کاربری.
-- `-e [YYYY-MM-DD]`: تعیین تاریخ انقضای حساب کاربری.
-- `-f [days]`: تعیین تعداد روزهایی که حساب کاربری غیرفعال می‌شود پس از انقضای رمز عبور.
+- `d [home_directory]`: تغییر دایرکتوری خانگی کاربر.
+- `g [group_name]`: تغییر گروه اصلی کاربر.
+- `G [group_names]`: تغییر گروه‌های فرعی کاربر.
+- `s [shell]`: تغییر پوسته (shell) پیش‌فرض کاربر.
+- `c "[comment]"`: تغییر توضیح (comment) برای کاربر.
+- `l [new_username]`: تغییر نام کاربری.
+- `L`: قفل کردن حساب کاربری.
+- `U`: باز کردن قفل حساب کاربری.
+- `e [YYYY-MM-DD]`: تعیین تاریخ انقضای حساب کاربری.
+- `f [days]`: تعیین تعداد روزهایی که حساب کاربری غیرفعال می‌شود پس از انقضای رمز عبور.
 
 ### مثال‌ها:
 
 **تغییر دایرکتوری خانگی:**
 
 ```bash
-sudo usermod -d /home/new_john -m john
+sudo usermod -d /home/new_navid -m navid
+
 ```
 
 **تغییر گروه اصلی:**
 
 ```bash
-sudo usermod -g newgroup john
+sudo usermod -g newgroup navid
+
 ```
 
 **اضافه کردن به گروه‌های فرعی:**
 
 ```bash
-sudo usermod -a -G audio,video john
+sudo usermod -a -G audio,video navid
+
 ```
 
 **تغییر نام کاربری:**
 
 ```bash
-sudo usermod -l jane john
+sudo usermod -l jane navid
 sudo usermod -d /home/jane -m jane
+
 ```
 
 **قفل کردن حساب کاربری:**
 
 ```bash
-sudo usermod -L john
+sudo usermod -L navid
+
 ```
 
 **باز کردن قفل حساب کاربری:**
 
 ```bash
-sudo usermod -U john
+sudo usermod -U navid
+
 ```
 
 ## حذف حساب کاربری
@@ -138,21 +149,25 @@ sudo usermod -U john
 
 1. **باز کردن ترمینال:** ترمینال را باز کنید.
 2. **استفاده از دستور `userdel`:** دستور زیر را با جایگزینی `[username]` با نام کاربری مورد نظر اجرا کنید:
-
-   ```bash
-   sudo userdel [username]
-   ```
+    
+    ```bash
+    sudo userdel [username]
+    
+    ```
+    
 
 به طور پیش‌فرض، این دستور فقط حساب کاربری را حذف می‌کند و دایرکتوری خانگی و فایل‌های کاربر را دست نخورده باقی می‌گذارد. برای حذف دایرکتوری خانگی کاربر، از گزینه `-r` استفاده کنید:
 
 ```bash
 sudo userdel -r [username]
+
 ```
 
 ### مثال:
 
 ```bash
-sudo userdel -r john
+sudo userdel -r navid
+
 ```
 
 **هشدار:** حذف حساب کاربری یک عمل غیرقابل بازگشت است. قبل از حذف، مطمئن شوید که می‌خواهید این کار را انجام دهید.
@@ -163,4 +178,3 @@ sudo userdel -r john
 - `groups`: نمایش گروه‌هایی که یک کاربر به آنها تعلق دارد.
 - `chown`: تغییر مالکیت فایل‌ها و دایرکتوری‌ها.
 - `chgrp`: تغییر گروه مالک فایل‌ها و دایرکتوری‌ها.
-```
